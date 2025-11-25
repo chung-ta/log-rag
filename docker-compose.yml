@@ -1,0 +1,88 @@
+# Docker Compose configuration for Property Loan RAG System
+# This file sets up a PostgreSQL database container for the application
+#
+# To start: docker-compose up -d
+# To stop: docker-compose down
+# To view logs: docker-compose logs -f postgres
+
+version: '3.8'
+
+services:
+  # PostgreSQL database service
+  postgres:
+    # Use official PostgreSQL 15 image from Docker Hub
+    image: postgres:15-alpine
+
+    # Container name for easy reference
+    container_name: loan_rag_postgres
+
+    # Environment variables for PostgreSQL setup
+    environment:
+      # Database name - this will be created automatically
+      POSTGRES_DB: loandb
+
+      # Default user (you can change this in .env file)
+      POSTGRES_USER: postgres
+
+      # Password for the postgres user (CHANGE THIS in production!)
+      POSTGRES_PASSWORD: postgres
+
+      # Set timezone to UTC
+      TZ: UTC
+
+    # Port mapping: host_port:container_port
+    # Access the database from your machine at localhost:5470
+    # Using 5470 to avoid conflict with existing PostgreSQL services
+    ports:
+      - "5470:5432"
+
+    # Persist database data even when container is stopped/removed
+    # This creates a named volume that stores all database data
+    volumes:
+      # Named volume for PostgreSQL data
+      - postgres_data:/var/lib/postgresql/data
+
+      # Mount init scripts (optional - runs on first container start)
+      # Uncomment the line below if you want to auto-initialize schema
+      # - ./schema.sql:/docker-entrypoint-initdb.d/01-schema.sql
+      # - ./generate_test_data.py:/docker-entrypoint-initdb.d/02-data.py
+
+    # Restart policy - always restart if container stops
+    restart: unless-stopped
+
+    # Health check to ensure database is ready
+    healthcheck:
+      # Check if PostgreSQL is accepting connections
+      test: ["CMD-SHELL", "pg_isready -U postgres -d loandb"]
+
+      # Wait 5 seconds before first health check
+      interval: 10s
+
+      # How long to wait for health check to complete
+      timeout: 5s
+
+      # Number of retries before marking as unhealthy
+      retries: 5
+
+    # Resource limits (optional but recommended for production)
+    # Uncomment and adjust based on your needs
+    # deploy:
+    #   resources:
+    #     limits:
+    #       cpus: '1.0'
+    #       memory: 1G
+    #     reservations:
+    #       cpus: '0.5'
+    #       memory: 512M
+
+# Define named volumes
+# This is where PostgreSQL data will be stored on your host machine
+volumes:
+  postgres_data:
+    driver: local
+
+# Optional: Define a custom network
+# Uncomment if you want to connect other services (e.g., Redis, web app)
+# networks:
+#   loan_rag_network:
+#     driver: bridge

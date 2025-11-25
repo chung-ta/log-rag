@@ -1,0 +1,136 @@
+# ============================================================
+# Python Dependencies for Property Loan RAG System
+# ============================================================
+# Install with: pip install -r requirements.txt
+# Recommended: Use a virtual environment
+# ============================================================
+
+# ------------------------------------------------------------
+# Core AI/ML Libraries
+# ------------------------------------------------------------
+
+# LangChain - Framework for building LLM applications
+langchain==0.2.11
+langchain-community==0.2.10
+langchain-openai==0.1.19
+
+# OpenAI - Official Python client for OpenAI API
+openai==1.35.0
+
+# HTTP client (explicit version to avoid conflicts)
+httpx==0.27.0
+
+# ChromaDB - Vector database for embeddings
+chromadb==0.4.24
+
+# ------------------------------------------------------------
+# Database Libraries
+# ------------------------------------------------------------
+
+# PostgreSQL adapter for Python
+psycopg2-binary==2.9.9
+
+# SQLAlchemy - SQL toolkit and ORM (optional but useful)
+sqlalchemy==2.0.30
+
+# ------------------------------------------------------------
+# Data Processing
+# ------------------------------------------------------------
+
+# Pandas - Data manipulation and analysis
+pandas==2.2.2
+
+# NumPy - Numerical computing
+numpy==1.26.4
+
+# ------------------------------------------------------------
+# Configuration & Environment
+# ------------------------------------------------------------
+
+# Python-dotenv - Load environment variables from .env file
+python-dotenv==1.0.0
+
+# ------------------------------------------------------------
+# Text Processing
+# ------------------------------------------------------------
+
+# tiktoken - Token counting for OpenAI models
+tiktoken==0.7.0
+
+# ------------------------------------------------------------
+# Utilities
+# ------------------------------------------------------------
+
+# Requests - HTTP library (for API calls if needed)
+requests==2.31.0
+
+# Rich - Beautiful terminal output (for better logging)
+rich==13.7.1
+
+# Python-dateutil - Extensions to the standard datetime module
+python-dateutil==2.9.0
+
+# ------------------------------------------------------------
+# Web Interface
+# ------------------------------------------------------------
+
+# Streamlit - Quick web UI framework (optional alternative)
+# streamlit==1.34.0
+
+# FastAPI - Modern web framework for building APIs
+fastapi==0.111.0
+uvicorn[standard]==0.30.1
+pydantic==2.8.0
+
+# ------------------------------------------------------------
+# Optional: Testing (uncomment for development)
+# ------------------------------------------------------------
+
+# pytest==8.2.0
+# pytest-cov==5.0.0
+# pytest-asyncio==0.23.6
+
+# ------------------------------------------------------------
+# Optional: Code Quality (uncomment for development)
+# ------------------------------------------------------------
+
+# black==24.4.2
+# flake8==7.0.0
+# mypy==1.10.0
+
+# ------------------------------------------------------------
+# Version Notes for Beginners
+# ------------------------------------------------------------
+#
+# Why pin versions?
+# - Ensures everyone uses the same package versions
+# - Prevents breaking changes from automatic updates
+# - Makes debugging easier
+#
+# To upgrade all packages (not recommended for production):
+# pip install --upgrade -r requirements.txt
+#
+# To see outdated packages:
+# pip list --outdated
+#
+# To create/update this file from your environment:
+# pip freeze > requirements.txt
+#
+# ------------------------------------------------------------
+# Installation Instructions
+# ------------------------------------------------------------
+#
+# 1. Create a virtual environment (recommended):
+#    python -m venv venv
+#
+# 2. Activate virtual environment:
+#    - Mac/Linux: source venv/bin/activate
+#    - Windows: venv\Scripts\activate
+#
+# 3. Install dependencies:
+#    pip install -r requirements.txt
+#
+# 4. Verify installation:
+#    pip list
+#
+# ============================================================
